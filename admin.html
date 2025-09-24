@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Panel de Administración</h1>
+        <nav>
+            <a href="index.html">Ver Sitio</a>
+            <button id="logout-button">Cerrar Sesión</button>
+        </nav>
+    </header>
+
+    <main class="admin-panel">
+        <section id="product-form-section">
+            <h2>Añadir / Editar Producto</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id" name="id">
+                <div class="form-group">
+                    <label for="product-name">Nombre del Producto</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Descripción</label>
+                    <textarea id="product-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Precio</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">URL de la Imagen</label>
+                    <input type="text" id="product-image" required>
+                </div>
+                <button type="submit">Guardar Producto</button>
+                <button type="button" id="cancel-edit-btn" style="display:none;">Cancelar Edición</button>
+            </form>
+        </section>
+
+        <section id="admin-product-list">
+            <h2>Productos Existentes</h2>
+            <div id="admin-products" class="admin-product-grid">
+                <!-- Los productos para administrar se cargarán aquí -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
